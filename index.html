@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jerusalem Pharmacy - Your Trusted Health Partner</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #00a651;
+            --secondary-color: #0066cc;
+            --accent-color: #ff6b35;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        
+        /* Header */
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .search-container {
+            max-width: 600px;
+        }
+        
+        .btn-search {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+        }
+        
+        .btn-search:hover {
+            background-color: #008a43;
+            color: white;
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 12px;
+        }
+        
+        /* Category Bar */
+        .category-bar {
+            background-color: #f8f9fa;
+            padding: 15px 0;
+            border-top: 1px solid #dee2e6;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .category-link {
+            color: #333;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .category-link:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 30px;
+        }
+        
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .btn-hero {
+            background-color: white;
+            color: var(--primary-color);
+            font-weight: bold;
+            padding: 12px 30px;
+            border-radius: 50px;
+        }
+        
+        .btn-hero:hover {
+            background-color: #f0f0f0;
+            color: var(--primary-color);
+            transform: scale(1.05);
+        }
+        
+        /* Category Cards */
+        .category-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            margin-bottom: 20px;
+            height: 100%;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .category-icon {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        /* Product Cards */
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            height: 100%;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .product-body {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            min-height: 48px;
+        }
+        
+        .product-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .old-price {
+            font-size: 16px;
+            color: #999;
+            text-decoration: line-through;
+        }
+        
+        .discount-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .btn-add-cart {
+            background-color: var(--primary-color);
+            color: white;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+        
+        .btn-add-cart:hover {
+            background-color: #008a43;
+            color: white;
+        }
+        
+        /* Services Section */
+        .services-section {
+            background-color: #f8f9fa;
+            padding: 60px 0;
+        }
+        
+        .service-box {
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .service-icon {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer h5 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .footer a {
+            color: #bdc3c7;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 24px;
+            margin-right: 15px;
+        }
+        
+        .social-icons a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Promo Banner */
+        .promo-banner {
+            background-color: #fff3cd;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            margin-bottom: 30px;
+        }
+        
+        /* Prescription Upload */
+        .prescription-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .btn-upload {
+            background-color: white;
+            color: #667eea;
+            font-weight: bold;
+            padding: 12px 30px;
+            border-radius: 50px;
+        }
+        
+        .btn-upload:hover {
+            background-color: #f0f0f0;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <i class="bi bi-telephone-fill me-2"></i> Call Us: +254 700 000 000
+                    <span class="ms-4"><i class="bi bi-envelope-fill me-2"></i> info@jerusalempharmacy.com</span>
+                </div>
+                <div class="col-md-6 text-end">
+                    <a href="#" class="text-white text-decoration-none me-3">Track Order</a>
+                    <a href="#" class="text-white text-decoration-none me-3">Help</a>
+                    <a href="#" class="text-white text-decoration-none">Store Locator</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-capsule-pill text-success" style="font-size: 32px;"></i>
+                <span class="logo-text">Jerusalem Pharmacy</span>
+            </a>
+
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navbar Content -->
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <!-- Search Bar -->
+                <div class="mx-auto search-container d-none d-lg-block">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search for medicines, health products...">
+                        <button class="btn btn-search" type="button">
+                            <i class="bi bi-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Menu -->
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-person-circle"></i> Sign In</a>
+                    </li>
+                    <li class="nav-item position-relative">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-cart3" style="font-size: 24px;"></i>
+                            <span class="cart-badge">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Search (visible on small screens) -->
+    <div class="d-lg-none p-3 bg-light">
+        <div class="input-group">
+            <input type="text" class="form-control" placeholder="Search medicines...">
+            <button class="btn btn-search" type="button">
+                <i class="bi bi-search"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Category Navigation -->
+    <div class="category-bar">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 d-flex flex-wrap justify-content-center">
+                    <a href="#" class="category-link"><i class="bi bi-capsule"></i> Medicines</a>
+                    <a href="#" class="category-link"><i class="bi bi-heart-pulse"></i> Health Products</a>
+                    <a href="#" class="category-link"><i class="bi bi-droplet"></i> Beauty & Skin</a>
+                    <a href="#" class="category-link"><i class="bi bi-thermometer-half"></i> Medical Devices</a>
+                    <a href="#" class="category-link"><i class="bi bi-baby"></i> Baby Care</a>
+                    <a href="#" class="category-link"><i class="bi bi-lightning-charge"></i> Vitamins</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <h1>Your Health, Our Priority</h1>
+                    <p>Quality medicines delivered to your doorstep. Fast, safe, and reliable.</p>
+                    <button class="btn btn-hero">Shop Now</button>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=600" alt="Pharmacy" class="img-fluid rounded" style="max-height: 400px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prescription Upload Section -->
+    <div class="container">
+        <div class="prescription-box">
+            <i class="bi bi-file-earmark-medical" style="font-size: 64px; margin-bottom: 20px;"></i>
+            <h2 class="mb-3">Upload Your Prescription</h2>
+            <p class="mb-4">Have a prescription? Upload it and we'll prepare your medicines</p>
+            <button class="btn btn-upload">
+                <i class="bi bi-cloud-upload-fill me-2"></i> Upload Prescription
+            </button>
+        </div>
+    </div>
+
+    <!-- Promo Banner -->
+    <div class="container">
+        <div class="promo-banner">
+            <div class="row align-items-center">
+                <div class="col-md-9">
+                    <h5 class="mb-1"><i class="bi bi-gift-fill me-2"></i> Special Offer!</h5>
+                    <p class="mb-0">Get 20% off on all health supplements. Use code: HEALTH20</p>
+                </div>
+                <div class="col-md-3 text-end">
+                    <button class="btn btn-success">Shop Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Cards -->
+    <section class="container mb-5">
+        <h2 class="text-center mb-4">Shop by Category</h2>
+        <div class="row">
+            <div class="col-6 col-md-4 col-lg-2 mb-3">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="bi bi-capsule-pill"></i>
+                    </div>
+                    <h6>Prescription Drugs</h6>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2 mb-3">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="bi bi-heart-pulse-fill"></i>
+                    </div>
+                    <h6>Health Devices</h6>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2 mb-3">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="bi bi-brightness-high-fill"></i>
+                    </div>
+                    <h6>Vitamins</h6>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2 mb-3">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="bi bi-droplet-fill"></i>
+                    </div>
+                    <h6>Skincare</h6>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2 mb-3">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="bi bi-baby-carriage"></i>
+                    </div>
+                    <h6>Baby Care</h6>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2 mb-3">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="bi bi-bandaid-fill"></i>
+                    </div>
+                    <h6>First Aid</h6>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="container mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Featured Products</h2>
+            <a href="#" class="text-success text-decoration-none">View All <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="row">
+            <!-- Product 1 -->
+            <div class="col-6 col-md-4 col-lg-3 mb-4">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <span class="discount-badge">-25%</span>
+                        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400" alt="Product" class="product-image">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-title">Paracetamol 500mg Tablets - Pain Relief</div>
+                        <div class="mb-2">
+                            <span class="product-price">KSh 150</span>
+                            <span class="old-price">KSh 200</span>
+                        </div>
+                        <button class="btn btn-add-cart">
+                            <i class="bi bi-cart-plus me-1"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="col-6 col-md-4 col-lg-3 mb-4">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=400" alt="Product" class="product-image">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-title">Multivitamin Complex - 60 Capsules</div>
+                        <div class="mb-2">
+                            <span class="product-price">KSh 850</span>
+                        </div>
+                        <button class="btn btn-add-cart">
+                            <i class="bi bi-cart-plus me-1"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="col-6 col-md-4 col-lg-3 mb-4">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <span class="discount-badge">-15%</span>
+                        <img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=400" alt="Product" class="product-image">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-title">Digital Blood Pressure Monitor</div>
+                        <div class="mb-2">
+                            <span class="product-price">KSh 3,400</span>
+                            <span class="old-price">KSh 4,000</span>
+                        </div>
+                        <button class="btn btn-add-cart">
+                            <i class="bi bi-cart-plus me-1"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="col-6 col-md-4 col-lg-3 mb-4">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=400" alt="Product" class="product-image">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-title">Hand Sanitizer 500ml - Antibacterial</div>
+                        <div class="mb-2">
+                            <span class="product-price">KSh 350</span>
+                        </div>
+                        <button class="btn btn-add-cart">
+                            <i class="bi bi-cart-plus me-1"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="col-6 col-md-4 col-lg-3 mb-4">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <span class="discount-badge">-30%</span>
+                        <img src="https://images.unsplash.com/photo-1620843002805-05a08cb72f57?w=400" alt="Product" class="product-image">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-title">Vitamin C 1000mg - Immune Support</div>
+                        <div class="mb-2">
+                            <span class="product-price">KSh 700</span>
+                            <span class="old-price">KSh 1,000</span>
+                        </div>
+                        <button class="btn btn-add-cart">
+                            <i class="bi bi-cart-plus me-1"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="col-6 col-md-4 col-lg-3 mb-4">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1585435557343-3b092031a831?w=400" alt="Product" class="product-image">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-title">Face Masks - Surgical Grade (50 Pack)</div>
+                        <div class="mb-2">
+                            <span class="product-price">KSh 450</span>
+                        </div>
+                        <button class="btn btn-add-cart">
+                            <i class="bi bi-cart-plus me-1"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 7 -->
+            <div class="col-6 col-md-4 col-lg-3 mb-4">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <span class="discount-badge">-20%</span>
+                        <img src="https://images.unsplash.com/photo-1576671081837-49000212a370?w=400" alt="Product" class="product-image">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-title">Baby Diapers Size 4 - 48 Count</div>
+                        <div class="mb-2">
+                            <span class="product-price">KSh 1,200</span>
+                            <span class="old-price">KSh 1,500</span>
+                        </div>
+                        <button class="btn btn-add-cart">
+                            <i class="bi bi-cart-plus me-1"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 8 -->
+            <div class="col-6 col-md-4 col-lg-3 mb-4">
+                <div class="product-card">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=400" alt="Product" class="product-image">
+                    </div>
+                    <div class="product-body">
+                        <div class="product-title">Omega-3 Fish Oil - Heart Health</div>
+                        <div class="mb-2">
+                            <span class="product-price">KSh 1,100</span>
+                        </div>
+                        <button class="btn btn-add-cart">
+                            <i class="bi bi-cart-plus me-1"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <h2 class="text-center mb-5">Why Choose Jerusalem Pharmacy?</h2>
+            <div class="row">
+                <div class="col-md-3 col-6">
+                    <div class="service-box">
+                        <div class="service-icon">
+                            <i class="bi bi-truck"></i>
+                        </div>
+                        <h5>Fast Delivery</h5>
+                        <p class="text-muted">Free delivery on orders over KSh 2,000</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="service-box">
+                        <div class="service-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h5>100% Genuine</h5>
+                        <p class="text-muted">All products are authentic and verified</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="service-box">
+                        <div class="service-icon">
+                            <i class="bi bi-chat-dots"></i>
+                        </div>
+                        <h5>24/7 Support</h5>
+                        <p class="text-muted">Expert pharmacists always available</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="service-box">
+                        <div class="service-icon">
+                            <i class="bi bi-credit-card"></i>
+                        </div>
+                        <h5>Secure Payment</h5>
+                        <p class="text-muted">Multiple safe payment options</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <h5>About Us</h5>
+                    <p class="text-muted">Jerusalem Pharmacy is your trusted online pharmacy providing quality healthcare products and medicines delivered to your doorstep.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Quick Links</h5>
+                    <a href="#">About Us</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Return Policy</a>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Categories</h5>
+                    <a href="#">Prescription Medicines</a>
+                    <a href="#">Over the Counter</a>
+                    <a href="#">Vitamins & Supplements</a>
+                    <a href="#">Medical Devices</a>
+                    <a href="#">Baby Care</a>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Contact Info</h5>
+                    <p class="text-muted">
+                        <i class="bi bi-geo-alt-fill me-2"></i> Nairobi, Kenya<br>
+                        <i class="bi bi-telephone-fill me-2"></i> +254 700 000 000<br>
+                        <i class="bi bi-envelope-fill me-2"></i> info@jerusalempharmacy.com
+                    </p>
+                    <h6 class="mt-3">Download Our App</h6>
+                    <button class="btn btn-outline-light btn-sm me-2 mb-2">
+                        <i class="bi bi-apple"></i> App Store
+                    </button>
+                    <button class="btn btn-outline-light btn-sm mb-2">
+                        <i class="bi bi-google-play"></i> Play Store
+                    </button>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">&copy; 2025 Jerusalem Pharmacy. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
